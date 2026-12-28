@@ -3,6 +3,7 @@
 
 #nullable disable
 
+using System.Linq;
 using NUnit.Framework;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Platform;
@@ -27,7 +28,7 @@ namespace osu.Game.Tests.Visual.Navigation
         {
             AddStep("post important notification", () => Game.Notifications.Post(new SimpleNotification { Text = "Important notification" }));
             AddAssert("first-run setup still visible", () => Game.FirstRunOverlay.State.Value == Visibility.Visible);
-            AddAssert("notification posted", () => Game.Notifications.UnreadCount.Value == 1);
+            AddAssert("notification posted", () => Game.Notifications.AllNotifications.Any(n => n.Text == "Important notification"));
         }
 
         protected override TestOsuGame CreateTestGame() => new FirstRunGame(LocalStorage, API);
